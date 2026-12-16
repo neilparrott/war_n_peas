@@ -13,13 +13,13 @@ body {
  
   display: flex;
   flex-direction: column;
-  /* grid-template-rows: 80px 300px 300px; */
+  row-gap: 10px;
+  column-gap: 20px;
+  
   justify-content: center; /* Centers horizontally */
   align-items: center;     /* Centers vertically */
   height: 800px;       
-  /* margin-left: 200px;
-  row-gap: 20px;
-  padding-top: 50px; */
+  
 }
 .canvi:hover {
   cursor: pointer;
@@ -29,6 +29,7 @@ body {
 }
 .canvi {
   flex: 1 1 1;
+  
 }
 #title1,#selectedCountry {
   margin: 0px 0px 0px 0px;
