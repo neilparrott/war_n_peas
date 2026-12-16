@@ -5,62 +5,40 @@ var score = 0;
 var flags_to_show = getUniqueRandomNumbers(0,countries.length-1,4);
 
 
-// Get the image elements and their contexts
+// Get the image elements 
 
 var img1 = document.getElementById("myImg1");
-//var ctx = img1.getContext("2d");
-img1.addEventListener("click", function() { 
-  score=check_answer(img1.src,chosen_country,score);
-  score_element=document.getElementById("score").textContent=score;
-  reload_images();
-});
-
 var img2 = document.getElementById("myImg2");
-//var ctx2 = canvas2.getContext("2d");
-img2.addEventListener("click", function() { 
-  score=check_answer(img2.src,chosen_country,score);
-  score_element=document.getElementById("score").textContent=score;
-  reload_images();
-});
-
 var img3 = document.getElementById("myImg3");
-//var ctx3 = canvas3.getContext("2d");
-img3.addEventListener("click", function() { 
-  score=check_answer(img3.src,chosen_country,score);
-  score_element=document.getElementById("score").textContent=score;
-  reload_images();
-});
 
+add_listener(img1);
+add_listener(img2);
+add_listener(img3);
 
 // get the p element for the choose country
+
 var choose_country = document.getElementById("selectedCountry");
 choose_country.textContent=countries[flags_to_show[Math.floor(Math.random() * 3)]];
 var chosen_country=choose_country.textContent;
 
-// Create the image objects for each canvas
-//var img = new Image();
-img1.src = "images/" + countries[flags_to_show[0]] + "@3x.png"; // Replace with the URL of your image
-//var img2 = new Image();
-img2.src = "images/" + countries[flags_to_show[1]] + "@3x.png"; // Replace with the URL of your image
-//var img3= new Image();
-img3.src = "images/" + countries[flags_to_show[2]] + "@3x.png"; // Replace with the URL of your image
-// Set the position where you want to place the image
-const x = 1;
-const y = 1;
+// load the image objects for each 
 
-/*  Draw the images on the canvas's
-//img1.onload = function() {
-//  ctx.drawImage(img, x, y);   
-//};
-img2.onload = function() {
-  ctx2.drawImage(img2, x, y);
-};
-img3.onload = function() {
-  ctx3.drawImage(img3, x, y);
-};
-*/
+img1.src = "images/" + countries[flags_to_show[0]] + "@3x.png"; // Replace with the URL of your image
+
+img2.src = "images/" + countries[flags_to_show[1]] + "@3x.png"; // Replace with the URL of your image
+
+img3.src = "images/" + countries[flags_to_show[2]] + "@3x.png"; // Replace with the URL of your image
+
 
 // all the functions we need to run this thing
+
+function add_listener(image_id) {
+  image_id.addEventListener("click", function() { 
+  score=check_answer(image_id.src,chosen_country,score);
+  score_element=document.getElementById("score").textContent=score;
+  reload_images();
+});
+}
 
 function check_answer(image_source,chosen_country,score) {
   if (image_source.includes(chosen_country)) {
@@ -69,9 +47,7 @@ function check_answer(image_source,chosen_country,score) {
     return  0 ; 
   }
   function reload_images() {
-    //ctx.clearRect(x, y, canvas1.width, canvas1.height);
-    //ctx2.clearRect(x, y, canvas2.width, canvas2.height);
-    //ctx3.clearRect(x, y, canvas3.width, canvas3.height);
+    
     flags_to_show = getUniqueRandomNumbers(0,countries.length-1,4);
    
     choose_country.textContent=countries[flags_to_show[Math.floor(Math.random() * 3)]];
@@ -79,9 +55,7 @@ function check_answer(image_source,chosen_country,score) {
     img1.src = "images/" + countries[flags_to_show[0]] + "@3x.png"; 
     img2.src = "images/" + countries[flags_to_show[1]] + "@3x.png"; 
     img3.src = "images/" + countries[flags_to_show[2]] + "@3x.png"; 
-    //ctx.drawImage(img, x, y);
-    //ctx2.drawImage(img2, x, y);
-    //ctx3.drawImage(img3, x, y);
+    
   };
   function getUniqueRandomNumbers(min, max, count) {
   if (max - min + 1 < count) {
