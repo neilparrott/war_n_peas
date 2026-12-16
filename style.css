@@ -13,14 +13,22 @@ body {
  
   display: flex;
   flex-direction: column;
-  grid-template-rows: 80px 300px 300px;
-  margin-left: 200px;
+  /* grid-template-rows: 80px 300px 300px; */
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+  height: 800px;       
+  /* margin-left: 200px;
   row-gap: 20px;
-  padding-top: 50px;
+  padding-top: 50px; */
 }
 .canvi:hover {
   cursor: pointer;
+  height: 300px;
+  width: 600px;
   opacity: 0.8;
+}
+.canvi {
+  flex: 1 1 1;
 }
 #title1,#selectedCountry {
   margin: 0px 0px 0px 0px;
